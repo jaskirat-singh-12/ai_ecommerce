@@ -35,6 +35,12 @@ const registerUserValidator = [
     .notEmpty()
     .withMessage('Last name is required'),
 
+    body('role')
+    .isString()
+    .withMessage('Role must be a string')
+    .isIn(['user', 'seller'])
+    .withMessage('Role must be either "user" or "seller"'),
+
 
     validationResultHandler
 ]
@@ -62,8 +68,46 @@ const loginUserValidator = [
 
   validationResultHandler
 ]
+const addUserValidator = [
+  body('street')
+  .isString()
+  .withMessage('Street must be a string')
+  .notEmpty()
+  .withMessage('Street is required'),
+
+  body('city')
+  .isString()
+  .withMessage('City must be a string')
+  .notEmpty()
+  .withMessage('City is required'),
+
+  body('state')
+  .isString()
+  .withMessage('State must be a string')
+  .notEmpty()
+  .withMessage('State is required'),
+
+  body('pinCode')
+  .isString()
+  .withMessage('Pin code must be a string')
+  .notEmpty()
+  .withMessage('Pin code is required'),
+
+  body('country')
+  .isString()
+  .withMessage('Country must be a string')
+  .notEmpty()
+  .withMessage('Country is required'),
+
+  body('isDefault')
+  .isBoolean()
+  .withMessage('isDefault must be a boolean'),
+
+  validationResultHandler
+]
 
 module.exports = {
     registerUserValidator,
-     loginUserValidator
+     loginUserValidator,
+     addUserValidator
 };
